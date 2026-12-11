@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Dashboard - Mohamed Ashraf</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .card { transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        .tag { transition: background-color 0.3s ease, color 0.3s ease; }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <header class="relative text-center mb-12">
+            <a href="index.html" class="text-base text-blue-500 hover:underline">&larr; Back to portfolio</a>
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mt-4 mb-2">Customer Churn Dashboard</h1>
+            <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400">Power BI &middot; telecom customer data &middot; retention</p>
+            <button id="theme-toggle" type="button" class="absolute top-0 right-0 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5">
+                <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+            </button>
+        </header>
+        <main class="space-y-8">
+            <section class="card p-8 bg-white dark:bg-gray-800">
+                <h2 class="text-2xl font-bold border-b-2 border-gray-200 dark:border-gray-700 pb-2 mb-4 text-gray-900 dark:text-white">The project</h2>
+                <p class="text-lg leading-relaxed">A customer analytics dashboard for a telecom dataset, built to show why customers leave and which ones are about to.</p>
+            </section>
+            <section class="card p-8 bg-white dark:bg-gray-800">
+                <h2 class="text-2xl font-bold border-b-2 border-gray-200 dark:border-gray-700 pb-2 mb-4 text-gray-900 dark:text-white">What the dashboard shows</h2>
+                <ul class="list-disc pl-6 space-y-2 text-lg leading-relaxed"><li>7,043 customers flagged as at risk of churning.</li><li>3,632 administrative and 2,955 technical support tickets, the friction behind those flags.</li><li>3.9K customers on month-to-month contracts, the highest-risk segment.</li><li>Service adoption gaps: online security at 15.8% and tech support at 16.6%.</li><li>The largest segment is customers in their first year.</li></ul>
+            </section>
+            <section class="card p-8 bg-white dark:bg-gray-800">
+                <h2 class="text-2xl font-bold border-b-2 border-gray-200 dark:border-gray-700 pb-2 mb-4 text-gray-900 dark:text-white">How it was built</h2>
+                <ul class="list-disc pl-6 space-y-2 text-lg leading-relaxed"><li>Built the page with a hidden filter menu, so filters are one click away and the data keeps the screen.</li><li>Broke the base down by tenure, contract type, payment method and services taken.</li><li>Tied the at-risk group to support-ticket volume, which is where the churn signal actually sits.</li></ul>
+            </section>
+            <section class="card p-8 bg-white dark:bg-gray-800">
+                <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Tools</h2>
+                <div class="flex flex-wrap gap-3"><span class="tag bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full inline-block">Power BI</span><span class="tag bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full inline-block">Customer segmentation</span><span class="tag bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full inline-block">Dashboard design</span></div>
+            </section>
+        </main>
+        <footer class="text-center mt-16 text-gray-500 dark:text-gray-400">
+            <p class="mb-2"><a href="https://www.linkedin.com/posts/mansy1-dev_dataanalysis-businessintelligence-datavisualization-activity-7367554500905107458-exZ7" target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline">Read the full post on LinkedIn</a></p>
+            <p>&copy; 2026 Mohamed Ashraf. All Rights Reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
